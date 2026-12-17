@@ -1,18 +1,50 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+
 <meta name="theme-color" content="#1b1038">
+
 <title>Sweet Drop - Catch the Candy!</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <canvas id="game" width="1280" height="720" aria-label="Sweet Drop game canvas"></canvas>
-<div id="rotate"><div><div class="phone">&#128241;</div>Rotate your device<br>to landscape to play</div></div>
+
+<div id="rotate">
+  <div>
+    <div class="phone">&#128241;</div>
+    Rotate your device<br>
+    to landscape to play
+  </div>
+</div>
+
 <noscript>Please enable JavaScript to play Sweet Drop.</noscript>
+
 <script src="game.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Sweet Drop service worker registered"))
+      .catch((error) => console.error("Service worker registration failed:", error));
+  });
+}
+</script>
+
 </body>
 </html>
